@@ -1,0 +1,1302 @@
+/*
+ * The app's ONLY style file: every colour, size, radius and font is here.
+ * Look: docs/design/reference-main-window.webp (Stage 5b), with the orange accent of the tray icon.
+ *
+ * Part 1, the variables: "@name: value;" lines.
+ *   "@light.name" and "@dark.name" give a value for light or dark mode only.
+ *   theme.py replaces every "@name" in part 2 with its value for the current mode.
+ * Part 2, the rules: Qt's version of CSS ("QSS"), using the variables.
+ */
+
+/* ===== Fonts ===== */
+@font-ui: Inter;                         /* English interface + French content */
+@font-arabic: Noto Sans Arabic;          /* first only when the interface is Arabic */
+@font-fallback: Segoe UI Variable;       /* if a bundled font cannot be loaded */
+@font-size: 10pt;
+@font-size-small: 9pt;
+@font-size-title: 12pt;
+@font-size-number: 18pt;                 /* the big number of a subject card */
+@font-size-heading: 22pt;
+@font-size-question: 13pt;               /* a practice question (Stage 9b) */
+@font-size-hero: 30pt;                   /* how many questions to review today */
+
+/* ===== Sizes: an 8-px grid ===== */
+@space-xs: 4px;
+@space-sm: 8px;
+@space-md: 12px;
+@space-lg: 16px;
+@space-xl: 24px;
+@space-xxl: 32px;
+@radius-card: 20px;
+@radius-control: 12px;
+@radius-pill: 18px;                      /* half of a button's height: a pill */
+/* A button's text area is at least this tall: with its padding (2 x 8px) and border (2 x 1px) the
+   button is 36px, twice @radius-pill. Qt draws SQUARE corners when the radius is more than half
+   the height. */
+@button-min-height: 18px;
+@check-min-height: 20px;                 /* radio buttons, check boxes: room for g, j, p */
+@radius-small: 8px;
+@bar-height: 8px;                        /* progress bars */
+@bar-radius: 4px;
+@chip-size: 40px;                        /* the tinted square with the subject's dot */
+@chip-radius: 12px;
+@chip-dot: 14px;
+@sidebar-width: 224px;
+@pane-width: 264px;                      /* the list of a two-pane page (weeks, sections) */
+@tile-size: 52px;                        /* the day + month square of a date (Stage 8b) */
+@dialog-width: 460px;                    /* the Add / Edit date windows */
+@work-panel-width: 360px;                /* the details of a long work, under its button (F2) */
+@path-width: 320px;                      /* a folder's path in Settings (the Etudes folder, the second copy) */
+@ring-size: 58px;                        /* the % studied ring of a subject card (Stage 9) */
+@ring-width: 6px;
+@timer-width: 300px;                     /* the focus timer's small window */
+@practice-width: 760px;                  /* the card of a practice question, at most (Stage 9b) */
+@titlebar-height: 32px;                  /* the strip where Windows draws the icon, title and 3 buttons */
+@icon-size: 18px;
+@icon-size-small: 13px;
+@welcome-logo: 64px;                     /* V5: Revi's book on the welcome's first window */
+@tour-card-width: 340px;                 /* V6: the card of a page's tour */
+@tour-gap: 6px;                          /* ... the room between the part shown and the light's edge */
+@tour-line: 2px;                         /* ... the line around the light */
+@swatch-size: 26px;
+@light.chip-tint: 16%;                   /* how strong the chip's colour is */
+@dark.chip-tint: 26%;
+/* The coloured bar of the chosen item of a list: the sidebar, the weeks, the sections (part D1). */
+@chosen-bar-width: 3px;
+@chosen-bar-inset: 4px;                  /* its distance from the item's edge */
+@chosen-bar-margin: 9px;                 /* the room above and under it */
+@check-size: 20px;                       /* the round check mark of something done */
+@circle-line: 2px;                       /* the line of a circle that is not done yet (part D2) */
+@circle-hint: 55%;                       /* under the mouse: how strong the check mark it would get is */
+/* The header of a subject page and a lecture page (part D2). */
+@font-size-header: 18pt;                 /* the title inside the header */
+@kind-chip: 36px;                        /* the tinted square with the icon of a document's kind */
+@empty-icon: 44px;                       /* the round icon of an empty place */
+@light.band-shade: 25%;                  /* how much darker the header is than the subject's colour */
+@dark.band-shade: 55%;
+@band-glow: 9%;                          /* the two soft circles drawn in the header */
+@light.block-tint: 12%;                  /* a study block on the Today page: its subject's colour, faint (Stage 12b) */
+@dark.block-tint: 16%;
+@light.block-tint-hover: 20%;            /* ... under the mouse */
+@dark.block-tint-hover: 26%;
+@block-width: 230px;                     /* the narrowest a study block gets */
+@week-card-width: 96px;                  /* N1: a week's small card in a subject's row of weeks, at least */
+@week-card-wide: 200px;                  /* ... at most (a longer name: "…") */
+@week-chosen-line: 2px;                  /* ... the line of the chosen one, in its subject's colour */
+@light.week-chosen-tint: 10%;            /* ... and its faint fill of that colour */
+@dark.week-chosen-tint: 18%;
+@document-card-width: 280px;             /* N1: a document's card is at least this wide, two in a row */
+@dates-card-width: 300px;                /* N1: the Dates card beside a subject's week, at least */
+@continue-max-width: 360px;              /* N1: "Continue · <where>" in a subject's header, at most */
+@product-card-width: 200px;              /* O9: a study product's card (and a tool's) is at least this wide */
+@light.month-tag-tint: 20%;              /* N4: a date's tag on the month, a tint of its subject's colour */
+@dark.month-tag-tint: 30%;
+@month-number: 20px;                     /* ... the circle around today's number */
+@popup-width: 420px;                     /* a pop-up card, with the room of its shadow (Stage 10) */
+@popup-icon: 40px;                       /* ... its icon's tinted square */
+@ring-track-on-band: 28%;                /* the empty part of a ring on the header */
+@toast-margin: 24px;                     /* the "done" message: its distance from the window's bottom */
+@toast-rise: 12px;                       /* ... and how far it comes up while it appears */
+@parts-dialog-width: 640px;              /* the window of a subject's grading parts (Stage 15) */
+@number-field-width: 72px;               /* a field for a grade, a weight or a minimum */
+@mark-field-width: 120px;                /* O15: a mark's field on an Inbox row */
+@name-field-width: 220px;                /* a short name in Settings (O5: the school, a language) */
+@tooltip-max-width: 360px;               /* O10: a longer explanation under the mouse wraps at this width */
+@choice-max-width: 320px;                /* O24: a drop-down list at most (a longer choice: "…") */
+@grade-bar-width: 140px;                 /* a part's bar from 1 to 6 on a marks card */
+@grade-value-width: 32px;                /* ... and its average beside it */
+@grade-tick: 2px;                        /* the mark at the pass grade on that bar */
+@calendar-field-width: 340px;            /* the Cyberlearn calendar's address in Settings (17a) */
+@login-width: 900px;                     /* the Cyberlearn login window (17b) */
+@login-height: 720px;
+
+/* ===== Movements (part D1): how long each one takes =====
+   One switch turns them all off: app/ui/motion.py. */
+@motion-fade: 180ms;                     /* a page fades in */
+@motion-fill: 450ms;                     /* a ring or a bar fills up */
+@motion-pop: 280ms;                      /* the check mark pops */
+@motion-tour: 320ms;                     /* V6: the light of a page's tour moves to the next part */
+@toast-time: 4000ms;                     /* the "done" message stays this long */
+
+/* ===== Card shadows (read by theme.py: QSS has no shadows) ===== */
+@shadow-blur: 40px;
+@shadow-y: 10px;
+@light.shadow-color: #1c1b2440;          /* #AARRGGBB: very soft, a little blue */
+@dark.shadow-color: #00000000;           /* dark mode: no shadow, a lighter surface and a thin border instead */
+
+/* ===== Brand: Revi's icon, a white book on blue (V2; app/ui/app_icon.py), and the tray's badges on it ===== */
+@brand: #2563eb;
+@brand-text: #ffffff;
+@tray-badge: #dc2626;
+
+/* ===== Light mode ===== */
+@light.background: #f4f5f9;
+@light.surface: #ffffff;
+@light.surface-raised: #ffffff;
+@light.surface-sunken: #f2f3f8;
+@light.track: #eceef4;                   /* the empty part of a progress bar */
+@light.border: #e7e9f0;
+@light.border-strong: #cdd1dc;
+@light.card-border: transparent;         /* light cards have a shadow, no border */
+@light.text: #171a2b;
+@light.text-muted: #676c80;
+@light.text-disabled: #a6aaba;
+@light.icon: #4b5066;
+@light.accent: #eb7125;
+@light.accent-strong: #c2410c;           /* filled orange buttons: white text stays readable */
+@light.accent-strong-hover: #a8380a;
+@light.on-accent: #ffffff;
+@light.accent-soft: #fdeee4;
+@light.error: #b42318;
+@light.ok: #15803d;             /* L1: a step that is right */
+@light.tour-shade: #8c0f172a;   /* V6: the window darkened around a tour's light (#AARRGGBB) */
+
+/* ===== Dark mode ===== */
+@dark.background: #101119;
+@dark.surface: #1a1c26;
+@dark.surface-raised: #222533;
+@dark.surface-sunken: #161822;
+@dark.track: #2a2d3b;
+@dark.border: #2b2e3c;
+@dark.border-strong: #434758;
+@dark.card-border: #262938;
+@dark.text: #eceef5;
+@dark.text-muted: #a1a6b9;
+@dark.text-disabled: #6a6f84;
+@dark.icon: #c5c9d6;
+@dark.accent: #f08a4b;
+@dark.accent-strong: #f08a4b;
+@dark.accent-strong-hover: #f5a26e;
+@dark.on-accent: #1a1206;
+@dark.accent-soft: #3a2a1f;
+@dark.error: #f97066;
+@dark.ok: #4ade80;
+@dark.tour-shade: #b3000000;
+
+/* ===== N3: the look's options (Settings, "Look"; config.json's "look" group) =====
+   A value named "<name>--<choice>" takes the place of "<name>" for that choice (theme.py, values_for()):
+   the accent colour at once; the spacing, the corners and the text size after "Restart now".
+   Orange, comfortable, round and normal are the values above; blue is the default accent since Revi (V2, theme.py's
+   DEFAULT_LOOK), with its values below. Each accent keeps the contrast tests. */
+/* blue */
+@light.accent--blue: #2563eb; @light.accent-strong--blue: #1d4ed8; @light.accent-strong-hover--blue: #1e40af;
+@light.accent-strong-pressed--blue: #1e3a8a; @light.on-accent--blue: #ffffff; @light.accent-soft--blue: #e8effd;
+@light.hover--blue: #f3f7fe;
+@dark.accent--blue: #60a5fa; @dark.accent-strong--blue: #60a5fa; @dark.accent-strong-hover--blue: #93c5fd;
+@dark.accent-strong-pressed--blue: #3b82f6; @dark.on-accent--blue: #0b1526; @dark.accent-soft--blue: #1c2a40;
+@dark.hover--blue: #1f2533;
+/* green */
+@light.accent--green: #16a34a; @light.accent-strong--green: #166534; @light.accent-strong-hover--green: #14532d;
+@light.accent-strong-pressed--green: #052e16; @light.on-accent--green: #ffffff; @light.accent-soft--green: #e6f6ec;
+@light.hover--green: #f2fbf5;
+@dark.accent--green: #4ade80; @dark.accent-strong--green: #4ade80; @dark.accent-strong-hover--green: #86efac;
+@dark.accent-strong-pressed--green: #22c55e; @dark.on-accent--green: #06180d; @dark.accent-soft--green: #183324;
+@dark.hover--green: #1c2a22;
+/* purple */
+@light.accent--purple: #9333ea; @light.accent-strong--purple: #7e22ce; @light.accent-strong-hover--purple: #6b21a8;
+@light.accent-strong-pressed--purple: #581c87; @light.on-accent--purple: #ffffff;
+@light.accent-soft--purple: #f3e8fd; @light.hover--purple: #f9f3fe;
+@dark.accent--purple: #c084fc; @dark.accent-strong--purple: #c084fc; @dark.accent-strong-hover--purple: #d8b4fe;
+@dark.accent-strong-pressed--purple: #a855f7; @dark.on-accent--purple: #1b0a2a; @dark.accent-soft--purple: #2f2140;
+@dark.hover--purple: #262033;
+/* pink */
+@light.accent--pink: #db2777; @light.accent-strong--pink: #be185d; @light.accent-strong-hover--pink: #9d174d;
+@light.accent-strong-pressed--pink: #831843; @light.on-accent--pink: #ffffff; @light.accent-soft--pink: #fce8f1;
+@light.hover--pink: #fdf3f8;
+@dark.accent--pink: #f472b6; @dark.accent-strong--pink: #f472b6; @dark.accent-strong-hover--pink: #f9a8d4;
+@dark.accent-strong-pressed--pink: #ec4899; @dark.on-accent--pink: #2a0a19; @dark.accent-soft--pink: #3d1f2e;
+@dark.hover--pink: #2e2129;
+/* Compact: less room between the parts of a page (the 8-px grid, made smaller) */
+@space-xs--compact: 3px;   @space-sm--compact: 6px;   @space-md--compact: 8px;
+@space-lg--compact: 12px;  @space-xl--compact: 16px;  @space-xxl--compact: 24px;
+/* Less round corners (a pill keeps less than half a button's height) */
+@radius-card--less: 10px;  @radius-control--less: 6px;  @radius-small--less: 4px;  @radius-pill--less: 8px;
+@chip-radius--less: 6px;   @bar-radius--less: 2px;
+/* The text size: every @font-size... times this */
+@text-small: 90%;
+@text-large: 115%;
+
+/* ===== Under the mouse (part D1): how the app answers the mouse =====
+   A list item, a row or a card under the mouse gets a faint orange: one step before the soft
+   orange of the chosen item. A button gets a little darker (light mode) or lighter (dark mode),
+   and more so while the mouse button is down. */
+@light.hover: #fef4ed;
+@dark.hover: #2c2422;
+@light.button-hover: #eef0f6;
+@dark.button-hover: #242736;
+@light.button-pressed: #dfe3ed;
+@dark.button-pressed: #2f3346;
+@light.accent-strong-pressed: #8f2f08;   /* the main (orange) button while it is pressed */
+@dark.accent-strong-pressed: #d97a3f;
+@light.scroll-hover: #a6aaba;            /* the handle of a scroll bar under the mouse */
+@dark.scroll-hover: #6a6f84;
+/* The small "done" message: the opposite of the page, so it is seen at once (part D1). */
+@light.toast-bg: #1f2233;
+@light.toast-fg: #ffffff;
+@dark.toast-bg: #eceef5;
+@dark.toast-fg: #171a2b;
+/* The header in a subject's colour (part D2). The colour is made darker with @band-ink (by
+   @band-shade), so the white text on it is readable for all ten colours, in both modes. */
+@band-ink: #12131c;
+@on-band: #ffffff;                       /* text and ring on the header */
+@band-button-hover: #eef0f6;             /* its white button under the mouse */
+@band-button-pressed: #dfe3ed;
+@light.on-subject: #ffffff;              /* a check mark on a subject's colour (a finished week) */
+@dark.on-subject: #101119;
+
+/* ===== Subject colours: the database stores only the number (0-9) ===== */
+@light.subject0: #2563eb;   @dark.subject0: #60a5fa;   /* blue */
+@light.subject1: #16a34a;   @dark.subject1: #4ade80;   /* green */
+@light.subject2: #dc2626;   @dark.subject2: #f87171;   /* red */
+@light.subject3: #9333ea;   @dark.subject3: #c084fc;   /* purple */
+@light.subject4: #0891b2;   @dark.subject4: #22d3ee;   /* cyan */
+@light.subject5: #a16207;   @dark.subject5: #facc15;   /* amber */
+@light.subject6: #db2777;   @dark.subject6: #f472b6;   /* pink */
+@light.subject7: #4f46e5;   @dark.subject7: #818cf8;   /* indigo */
+@light.subject8: #0d9488;   @dark.subject8: #2dd4bf;   /* teal */
+@light.subject9: #ea580c;   @dark.subject9: #fb923c;   /* orange */
+
+/* ===== Status badges: soft pills, never like a subject colour ===== */
+@light.badge-new-bg: #dcfce7;       @light.badge-new-fg: #166534;
+@light.badge-changed-bg: #ffedd5;   @light.badge-changed-fg: #9a3412;
+@light.badge-moved-bg: #dbeafe;     @light.badge-moved-fg: #1e40af;
+@light.badge-missing-bg: #eceef2;   @light.badge-missing-fg: #4b5563;
+@light.badge-waiting-bg: #fef9c3;   @light.badge-waiting-fg: #854d0e;
+@light.badge-queued-bg: #e0e7ff;    @light.badge-queued-fg: #3730a3;
+@light.badge-running-bg: #e0e7ff;   @light.badge-running-fg: #3730a3;
+@light.badge-done-bg: #dcfce7;      @light.badge-done-fg: #166534;
+@light.badge-skipped-bg: #eceef2;   @light.badge-skipped-fg: #4b5563;
+@light.badge-failed-bg: #fee2e2;    @light.badge-failed-fg: #991b1b;
+@light.badge-no_text-bg: #f3e8ff;   @light.badge-no_text-fg: #6b21a8;
+@light.badge-reading-bg: #e0e7ff;   @light.badge-reading-fg: #3730a3;   /* Windows OCR reads it now */
+@light.badge-needs_images-bg: #cffafe; @light.badge-needs_images-fg: #155e75;
+@dark.badge-new-bg: #14532d;        @dark.badge-new-fg: #bbf7d0;
+@dark.badge-changed-bg: #7c2d12;    @dark.badge-changed-fg: #fed7aa;
+@dark.badge-moved-bg: #1e3a8a;      @dark.badge-moved-fg: #bfdbfe;
+@dark.badge-missing-bg: #374151;    @dark.badge-missing-fg: #d1d5db;
+@dark.badge-waiting-bg: #713f12;    @dark.badge-waiting-fg: #fef08a;
+@dark.badge-queued-bg: #312e81;     @dark.badge-queued-fg: #c7d2fe;
+@dark.badge-running-bg: #312e81;    @dark.badge-running-fg: #c7d2fe;
+@dark.badge-done-bg: #14532d;       @dark.badge-done-fg: #bbf7d0;
+@dark.badge-skipped-bg: #374151;    @dark.badge-skipped-fg: #d1d5db;
+@dark.badge-failed-bg: #7f1d1d;     @dark.badge-failed-fg: #fecaca;
+@dark.badge-no_text-bg: #581c87;    @dark.badge-no_text-fg: #e9d5ff;
+@dark.badge-reading-bg: #312e81;    @dark.badge-reading-fg: #c7d2fe;
+@dark.badge-needs_images-bg: #164e63; @dark.badge-needs_images-fg: #a5f3fc;
+/* A date's row (H4): ticked done (green), or still to do on the Today page (red); soft tints. */
+@light.date-done-bg: #effcf3;       @light.date-done-line: #86efac;
+@light.date-todo-bg: #fef4f4;       @light.date-todo-line: #fca5a5;
+@dark.date-done-bg: #142a1d;        @dark.date-done-line: #166534;
+@dark.date-todo-bg: #2c1b1d;        @dark.date-todo-line: #7f1d1d;
+/* N4: a public holiday, a vacation or a day off on the month: a faint shade. */
+@light.month-shade: #eef1f8;        @dark.month-shade: #1f2231;
+
+
+/* ======================================================================== */
+/* Rules */
+/* ======================================================================== */
+
+QMainWindow, QDialog {
+    background-color: @background;
+}
+QWidget {
+    color: @text;
+    /* The fonts (filled in by theme.py from @font-ui, @font-arabic and @font-fallback above).
+       Here, and not only as the app font: Windows gives tables and menus a font of their own. */
+    font-family: @font-list;
+    font-size: @font-size;
+}
+QWidget:disabled {
+    color: @text-disabled;   /* a choice you cannot click looks greyed out */
+}
+QLabel {
+    background: transparent;
+}
+QLabel[role="heading"] {
+    font-size: @font-size-heading;
+    font-weight: 700;
+}
+QLabel[role="eyebrow"] {
+    /* the small line above a page title (date, folder...) */
+    color: @text-muted;
+}
+QLabel[role="card_title"] {
+    font-size: @font-size-title;
+    font-weight: 600;
+}
+QLabel[role="number"] {
+    font-size: @font-size-number;
+    font-weight: 700;
+}
+QLabel[role="muted"] {
+    color: @text-muted;
+}
+QLabel[role="small"] {
+    color: @text-muted;
+    font-size: @font-size-small;
+}
+/* K15, K16: the chosen subject card above a list. */
+QFrame[role="card"][compact="true"][chosen="true"] {
+    border: 2px solid @accent-strong;
+    background-color: @accent-soft;
+}
+/* K10: the AI page's two parts, and its steps' round numbers. */
+QLabel[role="part_title"] {
+    color: @text-muted;
+    font-size: @font-size-title;
+    font-weight: 700;
+}
+QLabel[role="step_number"] {
+    background-color: @accent-strong;
+    color: @on-accent;
+    border-radius: 11px;
+    min-width: 22px;
+    max-width: 22px;
+    min-height: 22px;
+    max-height: 22px;
+    font-weight: 700;
+}
+/* K12: an Inbox message that is done (answered, or solved elsewhere): greyed. */
+QFrame[role="card"][solved="true"] QLabel {
+    color: @text-muted;
+}
+QLabel[role="todo_line"] {
+    /* K4: what to do for an activity, under its title (in the text's colour, not muted) */
+    font-size: @font-size-small;
+}
+QLabel[role="strong"] {
+    font-weight: 600;
+}
+QLabel[role="block_time"] {
+    font-size: @font-size-title;
+    font-weight: 700;
+}
+QLabel[role="error"] {
+    color: @error;
+}
+
+/* Cards: white, large round corners (the shadow is added by the Card helper) */
+QFrame[role="card"] {
+    background-color: @surface;
+    border: 1px solid @card-border;
+    border-radius: @radius-card;
+}
+/* A card you can click answers the mouse (part D1): a faint orange and an orange line under the
+   mouse, the soft orange while the mouse button is down (the Card helper sets "pressed"). */
+QFrame[role="card"][clickable="true"]:hover {
+    border-color: @accent;
+    background-color: @hover;
+}
+QFrame[role="card"][clickable="true"][pressed="true"] {
+    border-color: @accent;
+    background-color: @accent-soft;
+}
+/* A quieter card inside the sidebar (the AI usage) */
+QFrame[role="sidecard"] {
+    background-color: @surface-sunken;
+    border: none;
+    border-radius: @radius-card;
+}
+
+/* The sidebar */
+QFrame[role="sidebar"] {
+    background-color: @surface;
+    border: none;
+    border-right: 1px solid @border;
+    min-width: @sidebar-width;
+    max-width: @sidebar-width;
+}
+/* Arabic: the sidebar is on the right, so its line is on its left side. */
+QFrame[role="sidebar"][side="right"] {
+    border-right: none;
+    border-left: 1px solid @border;
+}
+QPushButton[role="nav"] {
+    text-align: left;
+    padding: 10px 14px;
+    border: none;
+    border-radius: @radius-control;
+    background: transparent;
+    color: @text-muted;
+}
+QPushButton[role="nav"]:hover {
+    background-color: @hover;
+    color: @text;
+}
+QPushButton[role="nav"]:pressed {
+    background-color: @accent-soft;
+    padding: 11px 14px 9px 14px;   /* 1px lower while pressed */
+}
+/* The chosen page also gets a coloured bar, drawn by NavButton (widgets.py). */
+QPushButton[role="nav"]:checked {
+    background-color: @accent-soft;
+    color: @accent-strong;
+    font-weight: 600;
+}
+/* A small count on a sidebar item: the questions to review today (Stage 9b). */
+QLabel[role="nav_count"] {
+    background-color: @accent-strong;
+    color: @on-accent;
+    border-radius: 9px;
+    padding: 1px 7px;
+    min-height: 16px;
+    font-size: @font-size-small;
+    font-weight: 600;
+}
+
+/* A smaller card with a thin line around it: the documents of a week, the details of a section. */
+QFrame[role="card"][compact="true"] {
+    border: 1px solid @border;
+    border-radius: @radius-control;
+}
+/* A date or an activity you ticked done (H4): it stays in its place, green. */
+QFrame[role="card"][compact="true"][done="true"] {
+    background-color: @date-done-bg;
+    border-color: @date-done-line;
+}
+/* O9: a green card of the AI page (made already) that you tick again: framed in the app's colour. */
+QFrame[role="card"][compact="true"][done="true"][chosen="true"] {
+    border: 2px solid @accent-strong;
+}
+/* O9: a subject of the AI page as a small chip you choose ("Programming · 12"). */
+QPushButton[role="subject_chip"] {
+    border: 1px solid @border;
+    border-radius: @radius-small;
+    padding: 4px 12px;
+    min-height: 0px;
+    background-color: @surface;
+    color: @text;
+}
+QPushButton[role="subject_chip"]:hover {
+    border-color: @accent;
+    background-color: @hover;
+}
+QPushButton[role="subject_chip"]:checked {
+    border-color: @accent-strong;
+    background-color: @accent-soft;
+    color: @accent-strong;
+    font-weight: 600;
+}
+QPushButton[role="subject_chip"]:pressed {
+    padding: 5px 12px 3px 12px;
+}
+/* A row of the Today page's "Upcoming dates" (H4): green when done, red until then. */
+QFrame[role="date_line"] {
+    border: 1px solid transparent;
+    border-radius: @radius-control;
+}
+QFrame[role="date_line"][state="done"] {
+    background-color: @date-done-bg;
+    border-color: @date-done-line;
+}
+QFrame[role="date_line"][state="to_do"] {
+    background-color: @date-todo-bg;
+    border-color: @date-todo-line;
+}
+/* N4: a day of the month (app/ui/month_view.py): a holiday or a vacation shaded, today and the chosen day
+   framed, another month's days faint. Its date tags paint their own colours. */
+QFrame[role="month_day"] {
+    background-color: @surface;
+    border: 1px solid @border;
+    border-radius: @radius-small;
+}
+QFrame[role="month_day"][shade="true"] {
+    background-color: @month-shade;
+}
+QFrame[role="month_day"][outside="true"] {
+    background-color: transparent;
+    border-color: transparent;
+}
+QFrame[role="month_day"]:hover {
+    background-color: @hover;
+}
+QFrame[role="month_day"][today="true"] {
+    border-color: @accent;
+}
+QFrame[role="month_day"][chosen="true"] {
+    border: 2px solid @accent-strong;
+}
+QLabel[role="month_number"] {
+    font-size: @font-size-small;
+    font-weight: 600;
+    min-width: @month-number;
+    min-height: @month-number;
+    max-height: @month-number;
+}
+QLabel[role="month_number"][outside="true"] {
+    color: @text-disabled;
+}
+QLabel[role="month_number"][today="true"] {
+    background-color: @accent-strong;
+    color: @on-accent;
+    border-radius: 10px;
+}
+QLabel[role="month_tag"] {
+    font-size: @font-size-small;
+    padding: 1px 4px;
+}
+
+/* Two-pane pages (Stage 8): the list on one side */
+QScrollArea[role="pane_list"] {
+    min-width: @pane-width;
+    max-width: @pane-width;
+}
+QPushButton[role="pane_item"] {
+    border: none;
+    border-radius: @radius-control;
+    background: transparent;
+    padding: 0px;
+    min-height: 0px;
+}
+/* J6: a section that is not for studying (the teacher, contact, help): light yellow. */
+QPushButton[role="pane_item"][info="true"] {
+    background-color: @badge-waiting-bg;
+}
+QPushButton[role="pane_item"]:hover {
+    background-color: @hover;
+}
+/* The chosen item also gets a coloured bar, drawn by PaneItem (two_panes.py). */
+QPushButton[role="pane_item"]:checked, QPushButton[role="pane_item"]:pressed {
+    background-color: @accent-soft;
+    padding: 0px;
+}
+QLabel[role="pane_side"] {
+    color: @text-muted;
+    font-size: @font-size-small;
+}
+QLabel[role="pane_text"][chosen="true"], QLabel[role="pane_side"][chosen="true"] {
+    color: @accent-strong;
+}
+QLabel[role="pane_text"][chosen="true"] {
+    font-weight: 600;
+}
+QLabel[role="pane_title"] {
+    color: @text-muted;
+    font-size: @font-size-small;
+    font-weight: 600;
+    padding: 8px 12px 4px 12px;
+}
+QFrame[role="pane_line"] {
+    background-color: @border;
+    border: none;
+    min-height: 1px;
+    max-height: 1px;
+}
+/* The back button above a page title ("← Subjects"): framed like the other buttons, so it is easy to
+   see and the whole frame can be clicked (the fix round, F1) */
+QPushButton[role="crumb"] {
+    padding: 4px 14px;
+    min-height: 0px;
+    border-radius: @radius-small;
+    color: @text-muted;
+    text-align: left;
+}
+QPushButton[role="crumb"]:hover {
+    color: @accent-strong;
+}
+QPushButton[role="crumb"]:pressed {
+    color: @accent-strong;
+    padding: 5px 14px 3px 14px;
+}
+/* Small tags: keywords, "Study pack ready" */
+QLabel[role="chip"] {
+    background-color: @surface-sunken;
+    color: @text-muted;
+    border-radius: @radius-small;
+    padding: 2px 8px;
+    font-size: @font-size-small;
+}
+QLabel[role="chip"][tone="accent"] {
+    background-color: @accent-soft;
+    color: @accent-strong;
+}
+/* The states of a date (Stage 8b), in the colours of the status badges: Late, Tomorrow, To check, Done. */
+QLabel[role="chip"][tone="late"] {
+    background-color: @badge-failed-bg;
+    color: @badge-failed-fg;
+}
+QLabel[role="chip"][tone="soon"] {
+    background-color: @badge-changed-bg;
+    color: @badge-changed-fg;
+}
+QLabel[role="chip"][tone="check"] {
+    background-color: @badge-moved-bg;
+    color: @badge-moved-fg;
+}
+QLabel[role="chip"][tone="done"] {
+    background-color: @badge-done-bg;
+    color: @badge-done-fg;
+}
+/* H6: a download's counts as tags: new green, changed orange, unchanged grey, removed red. */
+QLabel[role="chip"][tone="count_new"] {
+    background-color: @badge-new-bg;
+    color: @badge-new-fg;
+}
+QLabel[role="chip"][tone="count_changed"] {
+    background-color: @badge-changed-bg;
+    color: @badge-changed-fg;
+}
+QLabel[role="chip"][tone="count_unchanged"] {
+    background-color: @badge-missing-bg;
+    color: @badge-missing-fg;
+}
+QLabel[role="chip"][tone="count_removed"] {
+    background-color: @badge-failed-bg;
+    color: @badge-failed-fg;
+}
+/* H6: the problems of a download, in a soft orange box with a warning sign. */
+QFrame[role="warning_box"] {
+    background-color: @badge-changed-bg;
+    border-radius: @radius-control;
+}
+QFrame[role="warning_box"] QLabel {
+    color: @badge-changed-fg;
+}
+/* A document the app found in the last days: "New" (part D2). */
+QLabel[role="chip"][tone="fresh"] {
+    background-color: @badge-queued-bg;
+    color: @badge-queued-fg;
+}
+
+/* ===== Part D2: the header of a subject page and of a lecture page =====
+   Hero (two_panes.py) paints its background in the subject's colour. */
+QFrame[role="hero"] {
+    background: transparent;
+    border: none;
+}
+QLabel[role="hero_title"], QLabel[role="hero_meta"], QLabel[role="hero_caption"] {
+    color: @on-band;
+}
+QLabel[role="hero_title"] {
+    font-size: @font-size-header;
+    font-weight: 700;
+}
+/* H6: a smaller header in the subject's colour (a download's result, one per subject). */
+QLabel[role="band_title"] {
+    color: @on-band;
+    font-size: @font-size-title;
+    font-weight: 700;
+}
+QLabel[role="hero_caption"] {
+    font-size: @font-size-small;
+}
+/* The header's main button, white on the colour: "Read" or "Continue reading". */
+QPushButton[role="hero_action"] {
+    border: none;
+    border-radius: @radius-control;
+    padding: 0px;
+    min-height: 0px;
+    background-color: @on-band;
+}
+QPushButton[role="hero_action"]:hover {
+    background-color: @band-button-hover;
+}
+QPushButton[role="hero_action"]:pressed {
+    background-color: @band-button-pressed;
+    padding: 0px;
+}
+QLabel[role="action_title"] {
+    color: @band-ink;
+    font-weight: 700;
+}
+
+/* N1 (stage 7): a subject's page as cards. Its header is a white card; its small buttons are outlined. */
+QLabel[role="header_title"] {
+    font-size: @font-size-heading;
+    font-weight: 700;
+}
+QLabel[role="header_done"] {
+    color: @badge-done-fg;
+    font-weight: 600;
+}
+/* The text of "Continue · <where>" (a label inside the main button, shortened with "…"). */
+QLabel[role="on_accent"] {
+    color: @on-accent;
+    font-weight: 600;
+}
+QPushButton[role="header_tag"] {
+    border: 1px solid @border;
+    border-radius: @radius-small;
+    padding: 4px 10px;
+    min-height: 0px;
+    font-size: @font-size-small;
+    background-color: @surface;
+    color: @text;
+}
+QPushButton[role="header_tag"]:hover {
+    border-color: @accent;
+    background-color: @hover;
+}
+QPushButton[role="header_tag"]:pressed {
+    background-color: @accent-soft;
+    padding: 5px 10px 3px 10px;
+}
+/* A week's small card (WeekCard paints the chosen one in its subject's colour) and a document's card. */
+QFrame[role="card"][week="true"] {
+    border-radius: @radius-control;
+}
+QFrame#dates_card {
+    min-width: @dates-card-width;
+}
+/* N2: the small bar over a card's corner in "Edit layout". */
+QFrame[role="edit_bar"] {
+    background-color: @surface;
+    border: 1px solid @accent;
+    border-radius: @radius-small;
+}
+/* R13: in Arabic the app writes a window's name in the title strip itself, as Qt does in English: Windows' own font
+   (Segoe UI) at 9 points, its thinnest weight. Its place follows Qt's own rule (widgets._NameAtStart). */
+QLabel[role="title_strip"] {
+    font-family: "Segoe UI";
+    font-size: 9pt;
+    font-weight: 100;
+}
+/* R7: a row of Today's "You are behind" (a click opens its page); a late one (its date is over) in red. */
+QFrame[role="behind_row"] {
+    background-color: @surface;
+    border: 1px solid transparent;
+    border-radius: @radius-small;
+}
+QFrame[role="behind_row"][state="late"] {
+    background-color: @date-todo-bg;
+    border-color: @date-todo-line;
+}
+QFrame[role="behind_row"]:hover {
+    background-color: @hover;
+}
+/* An exercise inside its lecture's card: a line you can click. */
+QFrame[role="exercise_line"] {
+    background-color: @surface-sunken;
+    border: none;
+    border-radius: @radius-small;
+}
+QFrame[role="exercise_line"]:hover {
+    background-color: @accent-soft;
+}
+
+/* An empty place that says what to do (part D2), and a hint above a list. */
+QFrame[role="empty"] {
+    background: transparent;
+    border: 1px dashed @border-strong;
+    border-radius: @radius-control;
+}
+QLabel[role="empty_icon"] {
+    background-color: @accent-soft;
+    border-radius: 22px;   /* half of @empty-icon: a circle */
+    min-width: @empty-icon;
+    max-width: @empty-icon;
+    min-height: @empty-icon;
+    max-height: @empty-icon;
+}
+QFrame[role="hint"] {
+    background-color: @accent-soft;
+    border: none;
+    border-radius: @radius-control;
+}
+/* The day and month of a date, in a small square (like the reference image) */
+QFrame[role="date_tile"] {
+    background-color: @surface-sunken;
+    border-radius: @radius-control;
+}
+QLabel[role="tile_day"] {
+    font-size: @font-size-title;
+    font-weight: 700;
+}
+QLabel[role="tile_month"] {
+    color: @text-muted;
+    font-size: @font-size-small;
+}
+/* Small buttons inside a row: "Looks right", "Mark all done", the "⋯" menu */
+QPushButton[role="small"] {
+    padding: 3px 10px;
+    min-height: 0px;
+    border-radius: @radius-small;
+    font-size: @font-size-small;
+}
+QPushButton[role="small"]:pressed {
+    padding: 4px 10px 2px 10px;   /* 1px lower while pressed */
+}
+QPushButton[role="small"]::menu-indicator {
+    image: none;
+    width: 0px;
+}
+/* L1: the AI connection card's steps: right, wrong, or not known. */
+QLabel[role="conn_mark"] {
+    font-weight: 700;
+    min-width: 16px;
+}
+QLabel[role="conn_mark"][state="ok"] {
+    color: @ok;
+}
+QLabel[role="conn_mark"][state="bad"] {
+    color: @error;
+}
+QLabel[role="conn_mark"][state="unknown"] {
+    color: @accent-strong;
+}
+/* M4: the quick search at the top of the sidebar. */
+QLineEdit#search_box {
+    border-radius: @radius-control;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+}
+/* K26: the warning dot beside "AI" in the sidebar while Claude is stopped. */
+QLabel[role="nav_alert"] {
+    background-color: @error;
+    border-radius: 4px;
+    min-width: 8px;
+    max-width: 8px;
+    min-height: 8px;
+    max-height: 8px;
+}
+/* K25: "Where did you stop?" in one line at the top of the study blocks. */
+QFrame[role="continue_line"] {
+    background-color: @accent-soft;
+    border-radius: @radius-control;
+}
+/* K19: the small round "?" beside a setting. */
+QPushButton[role="help"] {
+    min-width: 20px;
+    max-width: 20px;
+    min-height: 20px;
+    max-height: 20px;
+    padding: 0px;
+    border-radius: 10px;
+    border: 1px solid @border;
+    background: transparent;
+    color: @text-muted;
+    font-size: @font-size-small;
+    font-weight: 700;
+}
+QPushButton[role="help"]:hover {
+    color: @accent-strong;
+    border-color: @accent-strong;
+}
+/* P43: the general pressed rule moves the text by its padding: a 20 px "?" lost its sign or grew */
+QPushButton[role="help"]:pressed {
+    padding: 0px;
+}
+/* "▸ Past (15)": a group title you click to open or close the group */
+QPushButton[role="group_toggle"] {
+    border: none;
+    background: transparent;
+    padding: 4px 0px;
+    min-height: 0px;
+    text-align: left;
+    font-weight: 600;
+    color: @text-muted;
+}
+QPushButton[role="group_toggle"]:hover, QPushButton[role="group_toggle"]:pressed {
+    background: transparent;
+    color: @accent-strong;
+    padding: 4px 0px;
+}
+/* A small choice among a few (the languages of an explanation) */
+QPushButton[role="segment"] {
+    padding: 2px 10px;
+    min-height: 0px;
+    border-radius: @radius-small;
+    font-size: @font-size-small;
+}
+QPushButton[role="segment"]:pressed {
+    padding: 3px 10px 1px 10px;   /* 1px lower while pressed */
+}
+QPushButton[role="segment"]:checked {
+    background-color: @accent-soft;
+    border-color: @accent-soft;
+    color: @accent-strong;
+}
+
+/* Practice (Stage 9b): the big number of the Today card, a question, its answer, and the choices.
+   The right choice is green and a wrong one red, in the colours of the status badges. */
+QLabel[role="hero"] {
+    font-size: @font-size-hero;
+    font-weight: 700;
+}
+QLabel[role="question"] {
+    font-size: @font-size-question;
+    font-weight: 600;
+}
+QFrame[role="answer_box"] {
+    background-color: @surface-sunken;
+    border: none;
+    border-radius: @radius-control;
+}
+QPushButton[role="choice"] {
+    border-radius: @radius-control;
+    padding: 0px;
+    min-height: 0px;
+}
+QPushButton[role="choice"]:pressed {
+    padding: 0px;
+}
+QPushButton[role="choice"][result="right"] {
+    background-color: @badge-done-bg;
+    border-color: @badge-done-bg;
+}
+QPushButton[role="choice"][result="wrong"] {
+    background-color: @badge-failed-bg;
+    border-color: @badge-failed-bg;
+}
+QLabel[role="choice_letter"] {
+    color: @text-muted;
+    font-weight: 700;
+}
+QLabel[role="choice_letter"][result="right"], QLabel[role="choice_text"][result="right"] {
+    color: @badge-done-fg;
+    font-weight: 600;
+}
+QLabel[role="choice_letter"][result="wrong"], QLabel[role="choice_text"][result="wrong"] {
+    color: @badge-failed-fg;
+}
+
+/* Progress bars (subject cards, AI usage) */
+QProgressBar {
+    background-color: @track;
+    border: none;
+    border-radius: @bar-radius;
+    min-height: @bar-height;
+    max-height: @bar-height;
+}
+QProgressBar::chunk {
+    background-color: @accent;
+    border-radius: @bar-radius;
+}
+QProgressBar[subject="0"]::chunk { background-color: @subject0; }
+QProgressBar[subject="1"]::chunk { background-color: @subject1; }
+QProgressBar[subject="2"]::chunk { background-color: @subject2; }
+QProgressBar[subject="3"]::chunk { background-color: @subject3; }
+QProgressBar[subject="4"]::chunk { background-color: @subject4; }
+QProgressBar[subject="5"]::chunk { background-color: @subject5; }
+QProgressBar[subject="6"]::chunk { background-color: @subject6; }
+QProgressBar[subject="7"]::chunk { background-color: @subject7; }
+QProgressBar[subject="8"]::chunk { background-color: @subject8; }
+QProgressBar[subject="9"]::chunk { background-color: @subject9; }
+
+/* Colour choices in the Add subject window */
+QToolButton[role="swatch"] {
+    min-width: @swatch-size;
+    max-width: @swatch-size;
+    min-height: @swatch-size;
+    max-height: @swatch-size;
+    border-radius: 16px;   /* half of 26px + 2 x 3px border: a circle */
+    border: 3px solid @surface;
+}
+QToolButton[role="swatch"]:hover {
+    border: 3px solid @border-strong;
+}
+QToolButton[role="swatch"]:checked {
+    border: 3px solid @text;
+}
+QToolButton[role="swatch"][subject="0"] { background-color: @subject0; }
+QToolButton[role="swatch"][subject="1"] { background-color: @subject1; }
+QToolButton[role="swatch"][subject="2"] { background-color: @subject2; }
+QToolButton[role="swatch"][subject="3"] { background-color: @subject3; }
+QToolButton[role="swatch"][subject="4"] { background-color: @subject4; }
+QToolButton[role="swatch"][subject="5"] { background-color: @subject5; }
+QToolButton[role="swatch"][subject="6"] { background-color: @subject6; }
+QToolButton[role="swatch"][subject="7"] { background-color: @subject7; }
+QToolButton[role="swatch"][subject="8"] { background-color: @subject8; }
+QToolButton[role="swatch"][subject="9"] { background-color: @subject9; }
+
+/* Buttons: pills */
+QPushButton {
+    background-color: @surface;
+    color: @text;
+    border: 1px solid @border;
+    border-radius: @radius-pill;
+    padding: 8px 16px;
+    min-height: @button-min-height;
+}
+QPushButton:hover {
+    background-color: @button-hover;
+    border-color: @border-strong;
+}
+/* While the mouse button is down: darker, and the text 1px lower (the paddings 9 + 7 are still
+   8 + 8, so the button keeps its size). A button with a "role" that has its own padding must
+   also say its ":pressed" padding (see nav, small, segment...): this rule would win over it. */
+QPushButton:pressed {
+    background-color: @button-pressed;
+    padding: 9px 16px 7px 16px;
+}
+/* A button that stays pressed ("Hard" on a section, Stage 9) */
+QPushButton:checked {
+    background-color: @accent-soft;
+    border-color: @accent;
+    color: @accent-strong;
+}
+QPushButton:default {
+    border: 2px solid @accent;
+}
+QPushButton:disabled {
+    color: @text-disabled;
+    background-color: @surface-sunken;
+    border-color: @border;
+}
+QPushButton[role="primary"] {
+    background-color: @accent-strong;
+    color: @on-accent;
+    /* a border in its own colour: the same height as the other buttons */
+    border: 1px solid @accent-strong;
+    font-weight: 600;
+}
+QPushButton[role="primary"]:hover {
+    background-color: @accent-strong-hover;
+    border-color: @accent-strong-hover;
+}
+QPushButton[role="primary"]:pressed {
+    background-color: @accent-strong-pressed;
+    border-color: @accent-strong-pressed;
+}
+QPushButton[role="primary"]:disabled {
+    background-color: @surface-sunken;
+    border-color: @border;
+    color: @text-disabled;
+}
+
+/* Text fields and lists */
+/* M5: the box of your note (a document's, a section's): like a text field, as tall as its text. */
+QTextEdit[role="note"] {
+    background-color: @surface;
+    border: 1px solid @border-strong;
+    border-radius: @radius-control;
+    padding: 4px 6px;
+    selection-background-color: @accent-soft;
+    selection-color: @text;
+}
+QTextEdit[role="note"]:focus {
+    border-color: @accent;
+}
+QLineEdit, QComboBox, QDateEdit {
+    background-color: @surface;
+    border: 1px solid @border-strong;
+    border-radius: @radius-control;
+    padding: 7px 10px;
+    selection-background-color: @accent-soft;
+    selection-color: @text;
+}
+QComboBox::drop-down, QDateEdit::drop-down {
+    border: none;
+    width: 24px;
+}
+QComboBox::down-arrow, QDateEdit::down-arrow {
+    image: url("@icon-chevron-down");   /* filled in by theme.py: a tinted copy of the Lucide icon */
+    width: @icon-size-small;
+    height: @icon-size-small;
+}
+QComboBox:hover {
+    background-color: @button-hover;   /* a list you can open answers the mouse too */
+}
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus {
+    border-color: @accent;
+}
+QComboBox QAbstractItemView {
+    background-color: @surface;
+    border: 1px solid @border;
+    selection-background-color: @accent-soft;
+    selection-color: @text;
+}
+QTableWidget, QTableView, QTextBrowser, QPlainTextEdit {
+    background-color: @surface;
+    border: none;
+    gridline-color: @border;
+    selection-background-color: @accent-soft;
+    selection-color: @text;
+}
+QTableView::item {
+    border-bottom: 1px solid @border;   /* a thin line between rows */
+}
+/* The row under the mouse (part D1). Qt knows only the CELL under the mouse: RowHover and
+   RowDelegate (widgets.py) tell every cell of that row. The chosen row comes after, so it wins. */
+QTableView[hover_rows="true"]::item:hover {
+    background-color: @hover;
+}
+QTableView[hover_rows="true"]::item:selected {
+    background-color: @accent-soft;
+    color: @text;
+}
+QHeaderView::section {
+    background-color: @surface;
+    color: @text-muted;
+    border: none;
+    border-bottom: 1px solid @border;
+    padding: 8px 8px;
+    font-weight: 600;
+}
+QScrollArea, QScrollArea > QWidget > QWidget {
+    background: transparent;
+    border: none;
+}
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 2px;
+}
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background-color: @border-strong;
+    border-radius: 3px;
+    min-height: 30px;
+    min-width: 30px;
+}
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+    background-color: @scroll-hover;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+    width: 0px;
+    height: 0px;
+}
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: transparent;
+}
+QRadioButton, QCheckBox {
+    spacing: 8px;
+    min-height: @check-min-height;
+}
+/* The box of a check box, drawn here: Qt's own box was almost invisible on a dark card (Stage 8b).
+   Ticked: orange with a check mark. */
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid @border-strong;
+    border-radius: 5px;
+    background-color: @surface;
+}
+QCheckBox::indicator:hover {
+    border-color: @accent;
+}
+QCheckBox::indicator:pressed {
+    border-color: @accent;
+    background-color: @accent-soft;
+}
+QCheckBox::indicator:checked {
+    background-color: @accent-strong;
+    border-color: @accent-strong;
+    image: url("@icon-check");
+}
+QCheckBox::indicator:disabled {
+    background-color: @surface-sunken;
+    border-color: @border;
+}
+/* The circle of a radio button, drawn here for the same reason (Qt's own was almost invisible in dark mode:
+   the batch of checks of Stage 12). Chosen: a thick orange ring; the size stays 18px. */
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid @border-strong;
+    border-radius: 9px;
+    background-color: @surface;
+}
+QRadioButton::indicator:hover {
+    border-color: @accent;
+}
+QRadioButton::indicator:checked {
+    width: 8px;
+    height: 8px;
+    border: 5px solid @accent-strong;
+}
+QRadioButton::indicator:disabled {
+    background-color: @surface-sunken;
+    border-color: @border;
+}
+
+/* The small "done" message at the bottom of the main window (part D1): app/ui/toast.py. */
+QFrame[role="toast"] {
+    background-color: @toast-bg;
+    border: none;
+    border-radius: @radius-control;
+}
+QLabel[role="toast_text"] {
+    color: @toast-fg;
+    font-weight: 600;
+}
+
+/* Marks (Stage 15): the subject's name at the top of its card on the Marks page, a grade as a
+   small button (a click edits it), and a grade field that did not take what you typed. */
+QPushButton[role="title_link"] {
+    border: none;
+    background: transparent;
+    padding: 0px;
+    min-height: 0px;
+    font-size: @font-size-title;
+    font-weight: 600;
+    color: @text;
+    text-align: left;
+}
+QPushButton[role="title_link"]:hover, QPushButton[role="title_link"]:pressed {
+    background: transparent;
+    color: @accent-strong;
+    padding: 0px;
+}
+QPushButton[role="grade_chip"] {
+    background-color: @surface-sunken;
+    color: @text;
+    border: none;
+    border-radius: @radius-small;
+    padding: 2px 8px;
+    min-height: 0px;
+    font-size: @font-size-small;
+}
+QPushButton[role="grade_chip"]:hover {
+    background-color: @button-hover;
+}
+QPushButton[role="grade_chip"]:pressed {
+    background-color: @button-pressed;
+    padding: 3px 8px 1px 8px;   /* 1px lower while pressed */
+}
+QPushButton[role="grade_chip"][tone="muted"] {
+    color: @text-muted;
+}
+QLineEdit[problem="true"], QComboBox[problem="true"] {
+    border-color: @error;
+}
+
+/* Menus and tooltips */
+QMenu {
+    background-color: @surface;
+    border: 1px solid @border;
+    border-radius: @radius-control;
+    padding: 6px;
+}
+/* The icon of a question window (widgets.question, G5), in a tinted square */
+QLabel[role="icon_square"] {
+    background-color: @accent-soft;
+    border-radius: @radius-small;
+    padding: 10px;
+}
+/* V6: the card of a page's tour, beside its light */
+QFrame[role="tour_card"] {
+    background-color: @surface-raised;
+    border: 1px solid @border-strong;
+    border-radius: @radius-card;
+}
+/* The details of a long work, under its button (the fix round, F2) */
+QFrame[role="work_panel"] {
+    background-color: @surface;
+    border: 1px solid @border-strong;
+    border-radius: @radius-control;
+}
+QMenu::item {
+    padding: 7px 18px 7px 10px;
+    border-radius: @radius-small;
+}
+QMenu::item:selected {
+    background-color: @accent-soft;
+    color: @text;
+}
+QMenu::separator {
+    height: 1px;
+    background-color: @border;
+    margin: 4px 6px;
+}
+/* J2: Windows 11 rounds a tooltip and draws its thin line (widgets.SoftToolTips); no square line here. */
+QToolTip {
+    background-color: @surface-raised;
+    color: @text;
+    border: none;
+    padding: 7px 12px;
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>mockup_a_quiet_list</title>
+<!-- Drawn in the chat on 2026-11-09 07:36 UTC (Claude's visualize widget), kept for the handoff on 2026-11-25. The chat's colours came from CSS variables (var(--...)) that this page does not define, so some colours may be missing; the layout and the words are the point. -->
+</head><body style="font-family: Segoe UI, sans-serif; margin: 16px;">
+<style>
+.win{border:0.5px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface-0);margin:0 0 1.25rem}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:12px;color:var(--text-secondary);border-bottom:0.5px solid var(--border)}
+.rail{width:44px;flex:none;display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0;border-right:0.5px solid var(--border);color:var(--text-muted);font-size:18px}
+.main{flex:1;min-width:0;padding:16px 18px}
+.mut{color:var(--text-secondary)} .sm{font-size:12px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:0.5px solid var(--border)}
+.row:first-child{border-top:none}
+.chip{font-size:11px;padding:2px 8px;border-radius:var(--radius);white-space:nowrap}
+.pri{background:var(--text-primary);color:var(--surface-2);border:none}
+.pri:hover{background:var(--text-secondary)}
+.list{border:0.5px solid var(--border);border-radius:var(--radius);background:var(--surface-2)}
+.cap{font-size:12px;color:var(--text-secondary);margin:0 0 6px}
+.num{width:22px;height:22px;flex:none;border-radius:50%;background:var(--surface-1);font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary)}
+</style>
+<h2 class="sr-only">Mockup A, quiet list: the subject page shows weeks as compact rows, and the lecture page shows sections on the left and the study pack on the right.</h2>
+<p class="cap">Subject page</p>
+<div class="win">
+<div class="bar"><i class="ti ti-school" aria-hidden="true"></i>Study Assistant<span style="margin-left:auto;display:flex;gap:14px"><i class="ti ti-minus" aria-hidden="true"></i><i class="ti ti-square" aria-hidden="true"></i><i class="ti ti-x" aria-hidden="true"></i></span></div>
+<div style="display:flex">
+<div class="rail"><i class="ti ti-home" aria-hidden="true"></i><i class="ti ti-books" style="color:var(--text-primary)" aria-hidden="true"></i><i class="ti ti-folder" aria-hidden="true"></i><i class="ti ti-settings" aria-hidden="true"></i></div>
+<div class="main">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:10px;height:10px;border-radius:50%;background:#1D9E75;flex:none"></span>
+<div style="flex:1"><div style="font-size:18px;font-weight:500">Technologie Internet</div><div class="sm mut">49 documents · 7 weeks · about 60 h of study</div></div>
+<button class="sm">All files</button>
+</div>
+<div style="display:flex;align-items:center;gap:12px;background:var(--surface-1);border-radius:var(--radius);padding:10px 12px;margin:14px 0">
+<span style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--bg-accent);color:var(--text-accent);display:flex;align-items:center;justify-content:center"><i class="ti ti-player-play" aria-hidden="true"></i></span>
+<div style="flex:1;min-width:0"><div class="sm mut">Continue where you stopped</div><div style="font-size:14px">A03 - Linux · section 4 · Shell, common commands</div></div>
+<button class="pri sm">Continue</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;margin:0 0 6px"><i class="ti ti-chevron-down mut" aria-hidden="true"></i><span style="font-size:14px;font-weight:500">Week A03</span><span class="sm mut">4 items · 12 h 10 min</span><span class="sm" style="margin-left:auto;color:var(--text-accent)">Week page <i class="ti ti-external-link" aria-hidden="true"></i></span></div>
+<div class="list">
+<div class="row"><i class="ti ti-book-2 mut" style="font-size:18px" aria-hidden="true"></i><div style="flex:1;min-width:0"><div style="font-size:14px">Cours A03 - Environnements de déploiement</div><div class="sm mut">Deployment environments</div></div><span class="sm mut">2 sections · 1 h 10</span></div>
+<div class="row"><i class="ti ti-book-2 mut" style="font-size:18px" aria-hidden="true"></i><div style="flex:1;min-width:0"><div style="font-size:14px">A03 - Linux</div></div><span class="sm mut">8 sections · 4 h 25</span><span class="chip" style="background:var(--bg-success);color:var(--text-success)">Pack ready</span></div>
+<div class="row"><i class="ti ti-book-2 mut" style="font-size:18px" aria-hidden="true"></i><div style="flex:1;min-width:0"><div style="font-size:14px">A03 - Protocoles SSH, FTP et SFTP</div><div class="sm mut">SSH, FTP and SFTP protocols</div></div><span class="sm mut">7 sections · 2 h 35</span></div>
+<div class="row"><i class="ti ti-tool mut" style="font-size:18px" aria-hidden="true"></i><div style="flex:1;min-width:0"><div style="font-size:14px">A03-TP03 - Serveur web Linux et WordPress</div><div class="sm mut">Linux web server and WordPress</div></div><span class="sm mut">Lab · 4 h</span></div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:12px 0 0"><i class="ti ti-chevron-right mut" aria-hidden="true"></i><span style="font-size:14px;font-weight:500">Week A04</span><span class="sm mut">6 items · 7 h 15 min</span></div>
+<div style="display:flex;align-items:center;gap:8px;padding:8px 0 0"><i class="ti ti-chevron-right mut" aria-hidden="true"></i><span style="font-size:14px;font-weight:500">Week A05</span><span class="sm mut">6 items · 5 h 45 min</span></div>
+<div style="display:flex;align-items:center;gap:8px;padding:8px 0 0"><i class="ti ti-chevron-right mut" aria-hidden="true"></i><span class="mut" style="font-size:14px">Course information (8)</span></div>
+</div></div></div>
+<p class="cap">Lecture page</p>
+<div class="win">
+<div class="bar"><i class="ti ti-school" aria-hidden="true"></i>Study Assistant<span style="margin-left:auto;display:flex;gap:14px"><i class="ti ti-minus" aria-hidden="true"></i><i class="ti ti-square" aria-hidden="true"></i><i class="ti ti-x" aria-hidden="true"></i></span></div>
+<div style="display:flex">
+<div class="rail"><i class="ti ti-home" aria-hidden="true"></i><i class="ti ti-books" style="color:var(--text-primary)" aria-hidden="true"></i><i class="ti ti-folder" aria-hidden="true"></i><i class="ti ti-settings" aria-hidden="true"></i></div>
+<div class="main">
+<div class="sm mut">Technologie Internet › Week A03</div>
+<div style="display:flex;align-items:flex-end;gap:8px;margin:4px 0 14px">
+<div style="flex:1"><div style="font-size:18px;font-weight:500">A03 - Linux</div><div class="sm mut">8 sections · 4 h 25 min · difficulty 3/5</div></div>
+<button class="sm">Test yourself (12)</button><button class="pri sm">Open website <i class="ti ti-external-link" aria-hidden="true"></i></button>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px">
+<div class="list">
+<div class="row"><span class="num">1</span><div style="flex:1;min-width:0"><div style="font-size:13px">FOSS : logiciel libre et open source</div><div class="sm mut">Free software and open source · 20 min</div></div><span class="mut" style="display:flex;gap:8px"><i class="ti ti-sparkles" aria-hidden="true"></i><i class="ti ti-brand-youtube" aria-hidden="true"></i><i class="ti ti-search" aria-hidden="true"></i></span></div>
+<div class="row"><span class="num">2</span><div style="flex:1;min-width:0"><div style="font-size:13px">Introduction à Linux : noyau, distributions</div><div class="sm mut">Kernel, distributions · 30 min</div></div><span class="mut" style="display:flex;gap:8px"><i class="ti ti-sparkles" aria-hidden="true"></i><i class="ti ti-brand-youtube" aria-hidden="true"></i><i class="ti ti-search" aria-hidden="true"></i></span></div>
+<div class="row"><span class="num">3</span><div style="flex:1;min-width:0"><div style="font-size:13px">Hiérarchie du système de fichiers</div><div class="sm mut">File system hierarchy · 30 min</div></div><span class="mut" style="display:flex;gap:8px"><i class="ti ti-sparkles" aria-hidden="true"></i><i class="ti ti-brand-youtube" aria-hidden="true"></i><i class="ti ti-search" aria-hidden="true"></i></span></div>
+<div class="row"><span class="num">4</span><div style="flex:1;min-width:0"><div style="font-size:13px">Shell, commandes, pipes et redirections</div><div class="sm mut">Shell, commands, pipes · 60 min</div></div><span class="mut" style="display:flex;gap:8px"><i class="ti ti-sparkles" aria-hidden="true"></i><i class="ti ti-brand-youtube" aria-hidden="true"></i><i class="ti ti-search" aria-hidden="true"></i></span></div>
+<div class="row sm mut" style="justify-content:center">3 more sections</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="list" style="padding:10px 12px">
+<div style="font-size:13px;font-weight:500;margin-bottom:6px">What you should know</div>
+<div style="font-size:13px">Distinguer libre et open source</div><div class="sm mut" style="margin-bottom:6px">Tell free from open source</div>
+<div style="font-size:13px">Se repérer dans l'arborescence</div><div class="sm mut" style="margin-bottom:6px">Find your way in the file tree</div>
+<div style="font-size:13px">Gérer les droits (chmod, sudo)</div><div class="sm mut">Manage permissions</div>
+</div>
+<div class="list" style="padding:10px 12px">
+<div style="font-size:13px;font-weight:500;margin-bottom:6px">Glossary</div>
+<div style="font-size:13px">noyau <span class="mut">· kernel</span></div><div class="sm mut" dir="rtl" style="text-align:right;margin-bottom:4px">النواة</div>
+<div style="font-size:13px">lien symbolique <span class="mut">· symbolic link</span></div><div class="sm mut" dir="rtl" style="text-align:right">رابط رمزي</div>
+</div>
+</div>
+</div>
+</div></div></div>
+<div style="display:flex;justify-content:flex-end"><button onclick="sendPrompt('I choose mockup A (quiet list)')">Choose A ↗</button></div>
+</body></html>

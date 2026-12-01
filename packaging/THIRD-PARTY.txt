@@ -1,0 +1,29 @@
+Revi: what it is made of
+========================
+
+Revi is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public
+License, version 3 (the file LICENSE), as PyMuPDF requires of a program that carries it. Its source code is the file
+Revi-<version>-source.zip given with this setup. Copyright (C) 2026 Revi's author.
+
+Revi carries these programs and libraries, each under its own license (their texts come with them, or at the
+address given):
+
+- Python 3.14 (Python Software Foundation License): https://www.python.org
+- OpenSSL 3 (libssl-3.dll and libcrypto-3.dll, which Python brings for https; Apache License 2.0):
+  https://www.openssl.org/source/license.html
+- Qt 6.12 and PySide6 6.12, with Qt WebEngine (GNU LGPL version 3, the file licenses/LGPL-3.0.txt, which holds the
+  GNU GPL version 3 too). Their source: https://code.qt.io (Qt) and https://code.qt.io/cgit/pyside/pyside-setup.git
+  (PySide6). Qt WebEngine includes Chromium, under its own licenses (BSD and others): https://www.chromium.org
+  They are separate files beside Revi.exe (the folder _internal\PySide6): you may replace them with your own build.
+- PyMuPDF 2.1 and MuPDF (GNU AGPL version 3, the file LICENSE): https://github.com/pymupdf/PyMuPDF
+- python-docx 1.2.0, python-pptx 1.0.2, beautifulsoup4 4.15.0, soupsieve, pydantic 2.14 and pydantic-core,
+  annotated-types, typing-inspection, urllib3, charset-normalizer, holidays 0.108, six, XlsxWriter (MIT License)
+- requests 2.34 (Apache License 2.0); python-dateutil (Apache License 2.0 and BSD License); idna (BSD License);
+  lxml 6.1 (BSD License); Pillow (MIT-CMU License); typing_extensions (Python Software Foundation License)
+- certifi (Mozilla Public License 2.0): https://github.com/certifi/python-certifi
+- pywinrt, the winrt packages 4.1 (MIT License), for Windows' own text recognition
+- The fonts Inter and Noto Sans Arabic (SIL Open Font License 1.1: app\ui\fonts\OFL-*.txt)
+- The icons of Lucide (ISC License: app\ui\icons\LICENSE.txt)
+
+Revi.exe was made with PyInstaller (its starting program: GNU GPL version 2 with an exception that leaves the
+programs it makes free of it), and the setup with Inno Setup (its own free license).

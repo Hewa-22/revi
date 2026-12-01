@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ai_page_green_made_cards</title>
+<!-- Drawn in the chat on 2026-11-22 00:26 UTC (Claude's visualize widget), kept for the handoff on 2026-11-25. The chat's colours came from CSS variables (var(--...)) that this page does not define, so some colours may be missing; the layout and the words are the point. -->
+</head><body style="font-family: Segoe UI, sans-serif; margin: 16px;">
+<h2 class="sr-only">A sketch of green cards on the AI page: an analyzed lecture card is green; a product card is green when made for every ticked lecture, and says made for 1 of 2 when made for some.</h2>
+<style>
+.fr{background:var(--bg-neutral);border-radius:12px;padding:14px}
+.cd{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:10px 12px}
+.gr{background:var(--bg-success);border:0.5px solid var(--border-success)}
+.gr .t,.gr .m{color:var(--text-success)}
+.t{font-size:12px;font-weight:500;color:var(--text-primary)}
+.m{font-size:12px;color:var(--text-secondary)}
+.g{display:grid;gap:8px}
+.sel{border:2px solid #D85A30}
+</style>
+<div class="fr">
+<div class="g" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="cd gr" style="display:flex;gap:10px"><input type="checkbox" checked aria-label="take this file"><div><div class="t"><i class="ti ti-book" aria-hidden="true"></i> A1 2 - Ingenieur</div><div class="m">analyzed · Sections 6 · 3 h 45</div></div></div>
+<div class="cd sel" style="display:flex;gap:10px"><input type="checkbox" checked aria-label="take this file"><div><div class="t"><i class="ti ti-book" style="color:#E24B4A" aria-hidden="true"></i> A1 4 - ProgInformatique</div><div class="m">not analyzed yet · ≈ 7 279 tokens</div></div></div>
+</div>
+<div class="m" style="margin:12px 0 6px">Study products for the 2 lectures you ticked</div>
+<div class="g" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+<div class="cd gr" style="padding:8px"><i class="ti ti-bulb" style="font-size:18px;color:var(--text-success)" aria-hidden="true"></i><div class="t">Introduction</div><div class="m">made for both</div></div>
+<div class="cd sel" style="padding:8px"><i class="ti ti-file-description" style="font-size:18px" aria-hidden="true"></i><div class="t">Summary</div><div class="m">the key ideas in short</div></div>
+<div class="cd" style="padding:8px"><i class="ti ti-target" style="font-size:18px" aria-hidden="true"></i><div class="t">Goals</div><div class="m">what you must be able to do</div></div>
+<div class="cd" style="padding:8px"><i class="ti ti-language" style="font-size:18px" aria-hidden="true"></i><div class="t">Glossary</div><div class="m">the French terms explained</div></div>
+<div class="cd" style="padding:8px"><i class="ti ti-help-circle" style="font-size:18px" aria-hidden="true"></i><div class="t">Questions</div><div class="m" style="color:var(--text-success)">made for 1 of 2</div></div>
+</div>
+</div>
+</body></html>
