@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>mockup_b_visual_cards</title>
+<!-- Drawn in the chat on 2026-11-09 07:36 UTC (Claude's visualize widget), kept for the handoff on 2026-11-25. The chat's colours came from CSS variables (var(--...)) that this page does not define, so some colours may be missing; the layout and the words are the point. -->
+</head><body style="font-family: Segoe UI, sans-serif; margin: 16px;">
+<style>
+.win{border:0.5px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface-0);margin:0 0 1.25rem}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:12px;color:var(--text-secondary);border-bottom:0.5px solid var(--border)}
+.rail{width:44px;flex:none;display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0;border-right:0.5px solid var(--border);color:var(--text-muted);font-size:18px}
+.main{flex:1;min-width:0;padding:16px 18px}
+.mut{color:var(--text-secondary)} .sm{font-size:12px}
+.chip{font-size:11px;padding:2px 8px;border-radius:var(--radius);white-space:nowrap}
+.pri{background:var(--text-primary);color:var(--surface-2);border:none}
+.pri:hover{background:var(--text-secondary)}
+.card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.tile{background:var(--surface-1);border-radius:var(--radius);padding:10px 12px}
+.cap{font-size:12px;color:var(--text-secondary);margin:0 0 6px}
+.dots{letter-spacing:2px;font-size:11px;color:var(--text-muted)}
+.tab{font-size:13px;padding:8px 2px;color:var(--text-secondary)}
+</style>
+<h2 class="sr-only">Mockup B, visual cards: the subject page has number tiles and big cards per week, and the lecture page has tabs with an overview of goals, a starting section, glossary and questions.</h2>
+<p class="cap">Subject page</p>
+<div class="win">
+<div class="bar"><i class="ti ti-school" aria-hidden="true"></i>Study Assistant<span style="margin-left:auto;display:flex;gap:14px"><i class="ti ti-minus" aria-hidden="true"></i><i class="ti ti-square" aria-hidden="true"></i><i class="ti ti-x" aria-hidden="true"></i></span></div>
+<div style="display:flex">
+<div class="rail"><i class="ti ti-home" aria-hidden="true"></i><i class="ti ti-books" style="color:var(--text-primary)" aria-hidden="true"></i><i class="ti ti-folder" aria-hidden="true"></i><i class="ti ti-settings" aria-hidden="true"></i></div>
+<div class="main">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:10px;height:10px;border-radius:50%;background:#1D9E75;flex:none"></span>
+<div style="flex:1;font-size:18px;font-weight:500">Technologie Internet</div>
+<button class="sm">All files</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 16px">
+<div class="tile"><div class="sm mut">Lectures</div><div style="font-size:20px;font-weight:500">26</div></div>
+<div class="tile"><div class="sm mut">Labs</div><div style="font-size:20px;font-weight:500">7</div></div>
+<div class="tile"><div class="sm mut">Weeks</div><div style="font-size:20px;font-weight:500">7</div></div>
+<div class="tile"><div class="sm mut">Study time</div><div style="font-size:20px;font-weight:500">60 h</div></div>
+</div>
+<div style="display:flex;align-items:baseline;gap:8px;margin:0 0 8px"><span style="font-size:15px;font-weight:500">Week A03</span><span class="sm mut">12 h 10 min</span><span class="sm" style="margin-left:auto;color:var(--text-accent)">Week page <i class="ti ti-external-link" aria-hidden="true"></i></span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div class="card"><div style="display:flex;justify-content:space-between"><span class="chip" style="background:var(--bg-accent);color:var(--text-accent)">Lecture</span><span class="dots">●●●○○</span></div><div style="font-size:14px;font-weight:500;margin-top:4px">Environnements de déploiement</div><div class="sm mut">Deployment environments</div><div class="sm mut" style="margin-top:6px">2 sections · 1 h 10</div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><span class="chip" style="background:var(--bg-accent);color:var(--text-accent)">Lecture</span><span class="dots">●●●○○</span></div><div style="font-size:14px;font-weight:500;margin-top:4px">A03 - Linux</div><div class="sm mut">Linux basics</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="sm mut">8 sections · 4 h 25</span><span class="chip" style="background:var(--bg-success);color:var(--text-success)">Pack ready</span></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><span class="chip" style="background:var(--bg-accent);color:var(--text-accent)">Lecture</span><span class="dots">●●●○○</span></div><div style="font-size:14px;font-weight:500;margin-top:4px">Protocoles SSH, FTP et SFTP</div><div class="sm mut">SSH, FTP and SFTP protocols</div><div class="sm mut" style="margin-top:6px">7 sections · 2 h 35</div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><span class="chip" style="background:var(--bg-warning);color:var(--text-warning)">Lab</span><span class="dots">●●●●○</span></div><div style="font-size:14px;font-weight:500;margin-top:4px">TP03 - Serveur web Linux et WordPress</div><div class="sm mut">Linux web server and WordPress</div><div class="sm mut" style="margin-top:6px">1 section · 4 h</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:14px 0 0"><i class="ti ti-chevron-right mut" aria-hidden="true"></i><span style="font-size:15px;font-weight:500">Week A04</span><span class="sm mut">6 items · 7 h 15 min</span></div>
+</div></div></div>
+<p class="cap">Lecture page</p>
+<div class="win">
+<div class="bar"><i class="ti ti-school" aria-hidden="true"></i>Study Assistant<span style="margin-left:auto;display:flex;gap:14px"><i class="ti ti-minus" aria-hidden="true"></i><i class="ti ti-square" aria-hidden="true"></i><i class="ti ti-x" aria-hidden="true"></i></span></div>
+<div style="display:flex">
+<div class="rail"><i class="ti ti-home" aria-hidden="true"></i><i class="ti ti-books" style="color:var(--text-primary)" aria-hidden="true"></i><i class="ti ti-folder" aria-hidden="true"></i><i class="ti ti-settings" aria-hidden="true"></i></div>
+<div class="main">
+<div class="sm mut">Technologie Internet › Week A03</div>
+<div style="display:flex;align-items:flex-end;gap:8px;margin:4px 0 10px">
+<div style="flex:1"><div style="font-size:18px;font-weight:500">A03 - Linux</div><div class="sm mut">8 sections · 4 h 25 min · difficulty 3/5</div></div>
+<button class="pri sm">Open website <i class="ti ti-external-link" aria-hidden="true"></i></button>
+</div>
+<div style="display:flex;gap:18px;border-bottom:0.5px solid var(--border);margin:0 0 12px">
+<span class="tab" style="color:var(--text-primary);border-bottom:2px solid var(--text-accent);border-radius:0">Overview</span><span class="tab">Sections 8</span><span class="tab">Glossary 14</span><span class="tab">Questions 12</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div class="card"><div style="font-size:13px;font-weight:500;margin-bottom:4px"><i class="ti ti-target mut" aria-hidden="true"></i> What you should know</div>
+<div style="font-size:13px">Distinguer libre et open source</div><div class="sm mut">Tell free from open source</div>
+<div style="font-size:13px;margin-top:4px">Gérer les droits (chmod, sudo)</div><div class="sm mut">Manage permissions</div></div>
+<div class="card"><div style="font-size:13px;font-weight:500;margin-bottom:4px"><i class="ti ti-flag mut" aria-hidden="true"></i> Start here</div>
+<div style="font-size:13px">1 · FOSS : logiciel libre et open source</div><div class="sm mut">20 min · difficulty 2/5</div>
+<div style="display:flex;gap:6px;margin-top:8px"><button class="sm">Explain</button><button class="sm">Videos</button><button class="sm">Search</button></div></div>
+<div class="card"><div style="font-size:13px;font-weight:500;margin-bottom:6px"><i class="ti ti-vocabulary mut" aria-hidden="true"></i> Glossary</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip" style="background:var(--surface-1)">noyau · kernel</span><span class="chip" style="background:var(--surface-1)">lien symbolique · symbolic link</span><span class="chip" style="background:var(--surface-1)">droits · permissions</span><span class="chip mut">+11</span></div></div>
+<div class="card"><div style="font-size:13px;font-weight:500;margin-bottom:4px"><i class="ti ti-cards mut" aria-hidden="true"></i> Test yourself</div>
+<div class="sm mut">12 questions · flashcards and multiple choice</div>
+<div style="margin-top:8px"><button class="sm">Start</button></div></div>
+</div>
+</div></div></div>
+<div style="display:flex;justify-content:flex-end"><button onclick="sendPrompt('I choose mockup B (visual cards)')">Choose B ↗</button></div>
+</body></html>

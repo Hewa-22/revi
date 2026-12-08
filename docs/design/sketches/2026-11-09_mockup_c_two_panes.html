@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>mockup_c_two_panes</title>
+<!-- Drawn in the chat on 2026-11-09 07:37 UTC (Claude's visualize widget), kept for the handoff on 2026-11-25. The chat's colours came from CSS variables (var(--...)) that this page does not define, so some colours may be missing; the layout and the words are the point. -->
+</head><body style="font-family: Segoe UI, sans-serif; margin: 16px;">
+<style>
+.win{border:0.5px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface-0);margin:0 0 1.25rem}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:12px;color:var(--text-secondary);border-bottom:0.5px solid var(--border)}
+.rail{width:44px;flex:none;display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0;border-right:0.5px solid var(--border);color:var(--text-muted);font-size:18px}
+.main{flex:1;min-width:0;padding:16px 18px}
+.mut{color:var(--text-secondary)} .sm{font-size:12px}
+.chip{font-size:11px;padding:2px 8px;border-radius:var(--radius);white-space:nowrap}
+.pri{background:var(--text-primary);color:var(--surface-2);border:none}
+.pri:hover{background:var(--text-secondary)}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:6px 10px;border-radius:var(--radius);color:var(--text-secondary)}
+.on{background:var(--surface-1);color:var(--text-primary)}
+.item{background:var(--surface-2);border:0.5px solid var(--border);border-radius:var(--radius);padding:9px 12px}
+.cap{font-size:12px;color:var(--text-secondary);margin:0 0 6px}
+</style>
+<h2 class="sr-only">Mockup C, two panes: a list on the left (weeks, or sections) and the details of the chosen one on the right.</h2>
+<p class="cap">Subject page</p>
+<div class="win">
+<div class="bar"><i class="ti ti-school" aria-hidden="true"></i>Study Assistant<span style="margin-left:auto;display:flex;gap:14px"><i class="ti ti-minus" aria-hidden="true"></i><i class="ti ti-square" aria-hidden="true"></i><i class="ti ti-x" aria-hidden="true"></i></span></div>
+<div style="display:flex">
+<div class="rail"><i class="ti ti-home" aria-hidden="true"></i><i class="ti ti-books" style="color:var(--text-primary)" aria-hidden="true"></i><i class="ti ti-folder" aria-hidden="true"></i><i class="ti ti-settings" aria-hidden="true"></i></div>
+<div class="main">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+<span style="width:10px;height:10px;border-radius:50%;background:#1D9E75;flex:none"></span>
+<div style="flex:1"><div style="font-size:18px;font-weight:500">Technologie Internet</div><div class="sm mut">49 documents · about 60 h of study</div></div>
+<button class="sm">All files</button>
+</div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px">
+<div>
+<div class="sm mut" style="padding:0 10px 4px">Weeks</div>
+<div class="nav">A01<span class="sm">8</span></div>
+<div class="nav">A02<span class="sm">1</span></div>
+<div class="nav on">A03<span class="sm">4</span></div>
+<div class="nav">A04<span class="sm">6</span></div>
+<div class="nav">A05<span class="sm">6</span></div>
+<div class="nav">A07<span class="sm">4</span></div>
+<div class="nav">A08<span class="sm">4</span></div>
+<div style="border-top:0.5px solid var(--border);margin:6px 0"></div>
+<div class="nav">Other lectures<span class="sm">1</span></div>
+<div class="nav">Course info<span class="sm">8</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:500">Week A03</span><span class="sm mut">4 items · 12 h 10 min</span><span class="sm" style="margin-left:auto;color:var(--text-accent)">Week page <i class="ti ti-external-link" aria-hidden="true"></i></span></div>
+<div class="item"><div style="font-size:14px">Cours A03 - Environnements de déploiement</div><div class="sm mut">Deployment environments · 2 sections · 1 h 10</div></div>
+<div class="item" style="display:flex;align-items:center;gap:8px"><div style="flex:1"><div style="font-size:14px">A03 - Linux</div><div class="sm mut">8 sections · 4 h 25 · read up to section 4</div></div><span class="chip" style="background:var(--bg-success);color:var(--text-success)">Pack ready</span></div>
+<div class="item"><div style="font-size:14px">A03 - Protocoles SSH, FTP et SFTP</div><div class="sm mut">SSH, FTP and SFTP protocols · 7 sections · 2 h 35</div></div>
+<div class="item"><div style="font-size:14px"><i class="ti ti-tool mut" aria-hidden="true"></i> A03-TP03 - Serveur web Linux et WordPress</div><div class="sm mut">Lab · Linux web server and WordPress · 4 h</div></div>
+</div>
+</div>
+</div></div></div>
+<p class="cap">Lecture page</p>
+<div class="win">
+<div class="bar"><i class="ti ti-school" aria-hidden="true"></i>Study Assistant<span style="margin-left:auto;display:flex;gap:14px"><i class="ti ti-minus" aria-hidden="true"></i><i class="ti ti-square" aria-hidden="true"></i><i class="ti ti-x" aria-hidden="true"></i></span></div>
+<div style="display:flex">
+<div class="rail"><i class="ti ti-home" aria-hidden="true"></i><i class="ti ti-books" style="color:var(--text-primary)" aria-hidden="true"></i><i class="ti ti-folder" aria-hidden="true"></i><i class="ti ti-settings" aria-hidden="true"></i></div>
+<div class="main">
+<div class="sm mut">Technologie Internet › Week A03</div>
+<div style="display:flex;align-items:flex-end;gap:8px;margin:4px 0 14px">
+<div style="flex:1"><div style="font-size:18px;font-weight:500">A03 - Linux</div><div class="sm mut">8 sections · 4 h 25 min · difficulty 3/5 · study pack ready</div></div>
+<button class="sm">Goals and glossary</button><button class="pri sm">Open website <i class="ti ti-external-link" aria-hidden="true"></i></button>
+</div>
+<div style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px">
+<div>
+<div class="nav"><span>1 · FOSS</span><span class="sm">20 min</span></div>
+<div class="nav"><span>2 · Introduction à Linux</span><span class="sm">30</span></div>
+<div class="nav"><span>3 · Système de fichiers</span><span class="sm">30</span></div>
+<div class="nav on"><span>4 · Shell et pipes</span><span class="sm">60</span></div>
+<div class="nav"><span>5 · Soft / hard link</span><span class="sm">25</span></div>
+<div class="nav"><span>6 · Root et permissions</span><span class="sm">45</span></div>
+<div class="nav"><span>7 · Paquets et services</span><span class="sm">45</span></div>
+<div class="nav"><span>8 · Méthodologie</span><span class="sm">10</span></div>
+</div>
+<div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px">
+<div class="sm mut">Section 4 of 8 · 60 min · difficulty 3/5</div>
+<div style="font-size:15px;font-weight:500;margin-top:4px">Shell, commandes courantes, pipes et redirections</div>
+<div class="sm mut">Shell, common commands, pipes and redirections</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"><span class="chip" style="background:var(--surface-1)">shell bash</span><span class="chip" style="background:var(--surface-1)">pipes</span><span class="chip" style="background:var(--surface-1)">redirection</span><span class="chip" style="background:var(--surface-1)">commandes Linux</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pri sm">Explain <i class="ti ti-chevron-down" aria-hidden="true"></i></button><button class="sm">Videos</button><button class="sm">Search <i class="ti ti-chevron-down" aria-hidden="true"></i></button></div>
+<div style="background:var(--surface-1);border-radius:var(--radius);padding:10px 12px;margin-top:12px">
+<div class="sm mut" style="margin-bottom:4px">Explanation · English</div>
+<div style="font-size:13px;line-height:1.6">A pipe (|) sends what one command prints into the next command, for example ls | grep txt. A redirection (&gt;) writes it into a file instead…</div>
+</div>
+<div class="sm mut" style="margin-top:10px"><i class="ti ti-cards" aria-hidden="true"></i> 2 practice questions for this section</div>
+</div>
+</div>
+</div></div></div>
+<div style="display:flex;justify-content:flex-end"><button onclick="sendPrompt('I choose mockup C (two panes)')">Choose C ↗</button></div>
+</body></html>
