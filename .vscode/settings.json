@@ -1,0 +1,10 @@
+{
+  // Use the project's own Python (with PySide6 installed), not the system one.
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+
+  // Run the tests with pytest from the Testing panel (flask icon).
+  "python.testing.pytestEnabled": true,
+
+  // Save files as UTF-8 so Arabic and French accents are never broken.
+  "files.encoding": "utf8"
+}

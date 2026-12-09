@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>plan_page_today_week_sketches</title>
+<!-- Drawn in the chat on 2026-11-22 12:22 UTC (Claude's visualize widget), kept for the handoff on 2026-11-25. The chat's colours came from CSS variables (var(--...)) that this page does not define, so some colours may be missing; the layout and the words are the point. -->
+</head><body style="font-family: Segoe UI, sans-serif; margin: 16px;">
+<h2 class="sr-only">Two sketches of the plan page. A: Week keeps Today's cards in the same places, for seven days. B: both views show days as rows, with the same side cards.</h2>
+<style>
+.op{margin:0 0 1.5rem}.lab{font-size:14px;font-weight:500;margin:0 0 8px;color:var(--text-primary)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.scr{background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:10px;font-size:11px;color:var(--text-secondary)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--text-primary);font-size:12px;font-weight:500}
+.tg span{padding:1px 6px;border-radius:6px;font-weight:400;font-size:11px;color:var(--text-secondary)}.tg .on{background:var(--bg-accent);color:var(--text-accent)}
+.nav{font-size:11px;font-weight:400;color:var(--text-secondary);margin:-4px 0 8px}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:6px}
+.card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:8px;padding:6px;margin-bottom:6px}
+.h{color:var(--text-primary);font-weight:500;margin-bottom:4px}
+.date{background:var(--bg-danger);color:var(--text-danger);border-radius:6px;padding:2px 5px;margin-bottom:3px}
+.blk{background:var(--bg-tint-violet);color:var(--text-tint-violet);border-radius:6px;padding:2px 5px;margin:0 3px 3px 0;display:inline-block}
+.day{color:var(--text-primary);font-weight:500;margin:4px 0 2px}.chip{background:var(--bg-danger);color:var(--text-danger);border-radius:6px;padding:1px 5px;display:inline-block;margin:0 3px 3px 0}
+</style>
+<div class="op"><p class="lab">A · Same cards in the same places, for one day or seven</p>
+<div class="row">
+<div class="scr"><div class="top">Today's plan <span class="tg"><span class="on">Today</span><span>Week</span></span></div><div class="nav">‹ Sun 22 Nov ›</div>
+<div class="cols"><div class="card"><div class="h">Upcoming dates</div><div class="date">26 Nov · Rendu TP 4</div><div class="date">30 Nov · Rendu TP8</div><div class="date">7 Dec · TE2</div></div>
+<div class="card"><div class="h">Study blocks</div><span class="blk">13:45 TeleInfo</span><span class="blk">14:45 TeleInfo</span><span class="blk">19:45 TeleInfo</span></div></div>
+<div class="cols"><div class="card"><div class="h">Subjects</div>4 subjects · 100%</div><div class="card"><div class="h">Reviews today</div>20 questions</div></div></div>
+<div class="scr"><div class="top">Today's plan <span class="tg"><span>Today</span><span class="on">Week</span></span></div><div class="nav">‹ 23 – 29 Nov ›</div>
+<div class="cols"><div class="card"><div class="h">This week's dates</div><div class="day">Thu 26</div><div class="date">Rendu TP 4</div><div class="day">Sun 29</div><div class="date">Rendu TP8 (eve)</div></div>
+<div class="card"><div class="h">Study blocks</div><div class="day">Mon 23</div><span class="blk">19:00 TeleInfo</span><div class="day">Tue 24</div><span class="blk">19:00 TN</span><span class="blk">20:00 Prog</span></div></div>
+<div class="cols"><div class="card"><div class="h">Subjects</div>4 subjects · 100%</div><div class="card"><div class="h">Reviews this week</div>60 questions</div></div></div>
+</div></div>
+<div class="op"><p class="lab">B · Days as rows in both views, the same side cards</p>
+<div class="row">
+<div class="scr"><div class="top">Today's plan <span class="tg"><span class="on">Today</span><span>Week</span></span></div><div class="nav">‹ Sun 22 Nov ›</div>
+<div class="cols"><div class="card"><div class="h">Sun 22 · today</div><span class="chip">nothing due</span><br><span class="blk">13:45 TeleInfo TP8</span><span class="blk">14:45 TeleInfo TP8</span><span class="blk">16:05 TeleInfo TP8</span><span class="blk">19:45 TeleInfo TP8</span></div>
+<div><div class="card"><div class="h">Upcoming dates</div>26 Nov · Rendu TP 4<br>30 Nov · Rendu TP8</div><div class="card"><div class="h">Reviews today</div>20 questions</div></div></div></div>
+<div class="scr"><div class="top">Today's plan <span class="tg"><span>Today</span><span class="on">Week</span></span></div><div class="nav">‹ 23 – 29 Nov ›</div>
+<div class="cols"><div class="card"><div class="day">Mon 23</div><span class="blk">19:00 TeleInfo</span><div class="day">Tue 24</div><span class="blk">19:00 TN</span><span class="blk">20:00 Prog</span><div class="day">Thu 26</div><span class="chip">Rendu TP 4</span><span class="blk">19:00 TN</span></div>
+<div><div class="card"><div class="h">Upcoming dates</div>26 Nov · Rendu TP 4<br>30 Nov · Rendu TP8</div><div class="card"><div class="h">Reviews this week</div>60 questions</div></div></div></div>
+</div></div>
+</body></html>

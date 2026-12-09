@@ -1,0 +1,29 @@
+PySide6-Essentials==6.12.0
+# The Cyberlearn login window (part 17b): QtWebEngine, in its own official package since PySide6 6.12
+PySide6-Addons==6.12.0
+PySide6-WebEngine==6.12.0.140
+pymupdf==2.1
+python-docx==1.2.0
+python-pptx==1.0.2
+beautifulsoup4==4.15.0
+requests==2.34.2
+pydantic==2.14.3
+pytest==9.2.0
+# The whole test suite on all the PC's cores: pytest -n auto (2026-11-21; it brings execnet)
+pytest-xdist==3.8.0
+# A test that hangs stops after pytest.ini's "timeout" instead of holding the whole run (P8, 2026-11-25)
+pytest-timeout==2.4.0
+# Checks the code (never reformats it) before a stage goes into master: python -m ruff check (P21, 2026-11-25)
+ruff==0.17.6
+# V4 (Revi, 2026-12-01, with the user's OK): it makes the installed program, Revi.exe (tools/build_installer.py)
+pyinstaller==6.22.3
+# Public holidays of the canton, for the study plan (Stage 12a; it brings python-dateutil and six)
+holidays==0.108
+# Windows text recognition (OCR) for scans and photos, Stage 7
+winrt-runtime==4.1.0
+winrt-Windows.Foundation==4!10.0.28000.2957
+winrt-Windows.Foundation.Collections==4!10.0.28000.2957
+winrt-Windows.Globalization==4!10.0.28000.2957
+winrt-Windows.Graphics.Imaging==4!10.0.28000.2957
+winrt-Windows.Media.Ocr==4!10.0.28000.2957
+winrt-Windows.Storage.Streams==4!10.0.28000.2957

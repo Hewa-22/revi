@@ -1,0 +1,23 @@
+# Python virtual environment (re-create it from requirements.txt)
+.venv/
+
+# Personal data: database, logs, lock file. Never shared.
+data/
+
+# Your personal settings (created by the app on first start).
+config.json
+# P4: a settings file being written, and an unreadable one kept aside: both may hold the calendar's key.
+config.json.part
+config.broken-*.json
+
+# Example files made by tools/make_samples.py (they can be made again at any time).
+samples/
+
+# Files Python and pytest create automatically
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# V4: what tools/build_installer.py builds (the program, its setup and its source file): never in git.
+build/
+dist/

@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ai_page_mix_a_b</title>
+<!-- Drawn in the chat on 2026-11-22 00:24 UTC (Claude's visualize widget), kept for the handoff on 2026-11-25. The chat's colours came from CSS variables (var(--...)) that this page does not define, so some colours may be missing; the layout and the words are the point. -->
+</head><body style="font-family: Segoe UI, sans-serif; margin: 16px;">
+<h2 class="sr-only">A sketch of the AI page that mixes proposal B's simple lecture cards with proposal A's study product cards: tick lectures, choose products once below, one bar with the cost and Start.</h2>
+<style>
+.fr{background:var(--bg-neutral);border-radius:12px;padding:14px}
+.cd{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:10px 12px}
+.st{font-size:13px;font-weight:500;color:var(--text-primary);margin:12px 0 6px}
+.m{font-size:12px;color:var(--text-secondary)}
+.ch{display:inline-block;font-size:11px;padding:2px 8px;border:0.5px solid var(--border-strong);border-radius:20px;color:var(--text-secondary);margin:2px 2px 0 0}
+.on{border-color:#D85A30;color:var(--text-primary)}
+.g{display:grid;gap:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.sel{border:2px solid #D85A30}
+.ok{color:var(--text-success)}
+.btn{font-size:12px;padding:4px 10px}
+.go{background:#D85A30;color:#fff;border:none;font-size:12px;padding:5px 14px;border-radius:var(--radius)}
+</style>
+<div class="fr">
+<div class="cd" style="display:flex;align-items:center;gap:10px"><i class="ti ti-loader-2" style="font-size:18px;color:#D85A30" aria-hidden="true"></i><div style="flex:1"><div style="font-size:13px;font-weight:500">Now: A1 6 - Hardware</div><div class="m">Programming · 38 files waiting after it</div></div><button class="btn">Stop</button></div>
+
+<div style="margin:12px 0 8px"><span class="ch on"><span class="dot" style="background:#E24B4A"></span>Programming · 12</span><span class="ch"><span class="dot" style="background:#378ADD"></span>Electronique · 3</span><span class="ch"><span class="dot" style="background:#1D9E75"></span>Technologie Internet <i class="ti ti-check" aria-hidden="true"></i></span></div>
+<div style="margin:0 0 10px"><span class="ch on">A1 · 4</span><span class="ch">A2 · 5</span><span class="ch">A3 · 3</span><span class="ch">Labs</span></div>
+
+<div class="g" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="cd sel" style="display:flex;gap:10px"><input type="checkbox" checked aria-label="take this file"><div style="flex:1"><div style="display:flex;gap:6px;align-items:center"><i class="ti ti-book" style="font-size:17px;color:#E24B4A" aria-hidden="true"></i><span style="font-size:12px;font-weight:500">A1 4 - ProgInformatique</span></div><div class="m" style="margin-top:4px">≈ 7 279 tokens · not analyzed yet</div></div></div>
+<div class="cd sel" style="display:flex;gap:10px"><input type="checkbox" checked aria-label="take this file"><div style="flex:1"><div style="display:flex;gap:6px;align-items:center"><i class="ti ti-book" style="font-size:17px;color:#E24B4A" aria-hidden="true"></i><span style="font-size:12px;font-weight:500">A1 2 - Ingenieur</span></div><div class="m" style="margin-top:4px">Sections 6 · 3 h 45</div><div class="m ok" style="margin-top:2px"><i class="ti ti-check" aria-hidden="true"></i> analyzed · Intro · Questions</div></div></div>
+<div class="cd" style="display:flex;gap:10px"><input type="checkbox" aria-label="take this file"><div style="flex:1"><div style="display:flex;gap:6px;align-items:center"><i class="ti ti-flask" style="font-size:17px;color:#E24B4A" aria-hidden="true"></i><span style="font-size:12px;font-weight:500">Serie 1</span></div><div class="m" style="margin-top:4px">not a lecture: analysis only</div></div></div>
+<div class="cd" style="display:flex;gap:10px"><input type="checkbox" aria-label="take this file"><div style="flex:1"><div style="display:flex;gap:6px;align-items:center"><i class="ti ti-file-check" style="font-size:17px;color:#E24B4A" aria-hidden="true"></i><span style="font-size:12px;font-weight:500">A1 Corrige</span></div><div class="m" style="margin-top:4px;color:var(--text-danger)">failed · tick to try again</div></div></div>
+</div>
+
+<div style="display:flex;align-items:baseline;gap:8px"><div class="st" style="flex:1">Study products for the 2 lectures you ticked</div><button class="btn">All products</button></div>
+<div class="g" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+<div class="cd sel" style="padding:8px"><i class="ti ti-bulb" style="font-size:18px" aria-hidden="true"></i><div style="font-size:12px;font-weight:500">Introduction</div><div class="m">what it is about, before you start</div></div>
+<div class="cd sel" style="padding:8px"><i class="ti ti-file-description" style="font-size:18px" aria-hidden="true"></i><div style="font-size:12px;font-weight:500">Summary</div><div class="m">the key ideas in short</div></div>
+<div class="cd" style="padding:8px"><i class="ti ti-target" style="font-size:18px" aria-hidden="true"></i><div style="font-size:12px;font-weight:500">Goals</div><div class="m">what you must be able to do</div></div>
+<div class="cd" style="padding:8px"><i class="ti ti-language" style="font-size:18px" aria-hidden="true"></i><div style="font-size:12px;font-weight:500">Glossary</div><div class="m">the French terms explained</div></div>
+<div class="cd" style="padding:8px"><i class="ti ti-help-circle" style="font-size:18px" aria-hidden="true"></i><div style="font-size:12px;font-weight:500">Questions</div><div class="m">practice, then reviews</div></div>
+</div>
+<div class="m" style="margin-top:6px">Nothing chosen here: the ticked files are only analyzed.</div>
+
+<div class="cd" style="display:flex;align-items:center;gap:8px;margin-top:12px"><div style="flex:1;font-size:12px">1 analysis + 4 products ≈ 24k tokens · 3 calls · 0 of 15 today</div><button class="btn"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Analyze everything</button><button class="go">Start</button></div>
+
+<div class="st">More AI tools</div>
+<div class="g" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="cd"><i class="ti ti-school" style="font-size:18px" aria-hidden="true"></i><div style="font-size:12px;font-weight:500">One lecture</div><div class="m">explain, summarize, new test</div></div>
+<div class="cd"><i class="ti ti-language" style="font-size:18px" aria-hidden="true"></i><div style="font-size:12px;font-weight:500">Translate titles</div><div class="m">one or two calls</div></div>
+<div class="cd"><i class="ti ti-scan" style="font-size:18px" aria-hidden="true"></i><div style="font-size:12px;font-weight:500">Scans to read</div><div class="m">none now</div></div>
+</div>
+</div>
+</body></html>
